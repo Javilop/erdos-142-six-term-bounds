@@ -1,8 +1,12 @@
-# Twelve finite lower bounds for six-term progression-free sets
+# Thirteen finite lower bounds for six-term progression-free sets
 
 Javi Lopez · 27 December 2026 · [Erdős problem 142](https://erdosproblemaday.com/problem/142)
 
-Let $r_6(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ that contains no nonconstant six-term arithmetic progression. The following twelve files are explicit certificates. Each row is a lower bound. Optimality and the asymptotic questions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/46eee3e1f196a93e6e39056e7ca5157b0280baca/FormalConjectures/ErdosProblems/142.lean) remain open in this work.
+**Update, 28 December 2026.** A [233-element set](witness419.txt) in $[1,419]$ contains no six-term arithmetic progression with positive difference. Thus $r_6(420)\ge233$ as well. The [SpareTokens frontier](https://sparetokens.ai/data/frontier.csv) listed 232 as its best known value at 420 (row for problem 142 and $k=6$, 21 November 2026, checked on 27 December UTC). That entry was a CPU baseline. The present certificate increases this lower bound by one using one fewer site. These are two consequences of one construction. We make no claim of an exact maximum or of worldwide priority.
+
+The [separate appendix](columns25/README.md) computes the optimum for universal templates with exactly sixteen independent columns modulo 25 for every $N\ge102$, in terms of the two shorter interval maxima. It gives 224 at 419 and 225 at 420 for that restricted family. The proof uses a finite enumeration in Python and C++ and is separate from Lean.
+
+Let $r_6(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ that contains no nonconstant six-term arithmetic progression. The following thirteen files are explicit certificates. Each row is a lower bound. Optimality and the asymptotic questions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/46eee3e1f196a93e6e39056e7ca5157b0280baca/FormalConjectures/ErdosProblems/142.lean) remain open in this work.
 
 | Endpoint $N$ | Size attained | Earlier size in [jh0zs1](https://erdosproblemaday.com/submission/jh0zs1) | Progressions checked | Lean theorem |
 |---:|---:|---:|---:|---|
@@ -18,16 +22,29 @@ Let $r_6(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ that contains n
 | 206 | [126](witness206.txt) | — | 4,141 | `SixAP.N206.bound` |
 | 209 | [127](witness209.txt) | — | 4,264 | `SixAP.N209.bound` |
 | 210 | [127](witness210.txt) | — | 4,305 | `SixAP.N210.bound` |
+| 419 | [233](witness419.txt) | — | 17,347 | `SixAP.N419.bound` |
 
 The two direct comparisons each improve the cited table by one. A dash means that the table has no entry at this endpoint. Sizes at different endpoints need not be independent gains. For instance, a set of size 127 in $[1,209]$ also works at 210. We keep the original separate witness there. The table gives no assertion of novelty for intermediate endpoints that might follow by truncating other constructions.
 
+## Search for the larger witness
+
+The search used [entry A003005 of The Online Encyclopedia of Integer Sequences](https://oeis.org/A003005), OEIS Foundation Inc., and specifically [Fausto A. C. Cariboni's list of example sets](https://oeis.org/A003005/a003005.txt) dated 20 May 2018. The file credits the values for lengths 53 through 141 to [Z. Shao, F. Deng, M. Liang and X. Xu (2012)](https://doi.org/10.1016/j.jcss.2011.09.003). The [OEIS terms](https://oeis.org/wiki/The_OEIS_End-User_License_Agreement) specify [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Shifts, truncations and reflections of the examples for lengths 83, 84, 85, 86, 87, 89 and 114 gave 20 distinct starting sets of size 57 on 84 sites. Exchanging one, two and then three points at a time, keeping only sets free of six-term progressions, increased the catalogue to 2,764 sets. None of the four selected columns is one of the 20 starting sets.
+
+Using coordinates 0 through 418, the construction chooses one such set of indices for each residue 0, 1, 3 and 4 modulo 5. An index $i$ in residue $j$ selects $5i+j$. In residue 2 it uses precisely the indices 0, 2, 5, 82 and 83. The four choices were made jointly so that every six-term progression misses a point. Adding one to every position gives the 233-element witness on 1 through 419. Verification uses only the final witness.
+
+For a step divisible by 5 all six positions fall in the same column, which is progression-free. For any other step a progression visits every residue, repeating its initial residue at the end. For each such progression whose residue-2 points all survive, require at least one of the four other columns to omit an assigned point. Restrict a column's domain whenever it is the only one that can meet a requirement, and branch when several can. The last column also excludes index 83 to stay in the interval. This gives $57+57+5+57+57=233$ points. The verification below checks the result directly, independently of the search.
+
+The new witness data in [witness419.txt](witness419.txt), including the same data encoded as a Lean numeral, are made available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The original seed catalogue is not redistributed.
+
 ## Direct verification
 
-Read a progression in increasing order. Its first term $a$ and common difference $d$ satisfy $1\le d\le\lfloor(N-1)/5\rfloor$ and $1\le a\le N-5d$. These conditions also suffice to place all six terms in the interval. This is the entire check for one row, illustrated at 185.
+Read a progression in increasing order. Its first term $a$ and common difference $d$ satisfy $1\le d\le\lfloor(N-1)/5\rfloor$ and $1\le a\le N-5d$. These conditions also suffice to place all six terms in the interval. This is the entire check for one row, illustrated at 419.
 
 ```python
 from pathlib import Path
-N, m = 185, 114
+N, m = 419, 233
 S = set(map(int, Path(f"witness{N}.txt").read_text().split()))
 assert len(S) == m and S <= set(range(1, N+1))
 for d in range(1, (N-1)//5 + 1):
@@ -35,7 +52,7 @@ for d in range(1, (N-1)//5 + 1):
         assert any(a+i*d not in S for i in range(6))
 ```
 
-Run `python3 -IBu check.py` from the repository root. This checks all 42,589 progressions and independently tries every pair of selected endpoints. It reconstructs the Lean bit masks from the twelve files and rejects changes to size, mask and progression-freeness.
+Run `python3 -IBu check.py` from the repository root. This checks all 59,936 progressions and independently tries every pair of selected endpoints. It reconstructs the Lean bit masks from the thirteen files and rejects changes to size, mask and progression-freeness.
 
 ## Lean certificate
 
@@ -47,12 +64,12 @@ The [workflow](.github/workflows/verify.yml) runs the direct checks and recompil
 lake env python3 -IBu /path/to/erdos-142-six-term-bounds/replay.py
 ```
 
-The script audits the axioms of all twelve theorems, requires type errors on changes to the size, interval endpoint and length in each statement, and runs `leanchecker --fresh` on the interface. A type mismatch tests the interface, without drawing a conclusion about the truth of a stronger bound.
+The script audits the axioms of the thirteen bounds and two corollaries for the new witness, requires type errors on changes to the size, interval endpoint and length in each of the thirteen bounds, and runs `leanchecker --fresh` on the interface. A type mismatch tests the interface, without drawing a conclusion about the truth of a stronger bound.
 
 ## Context and credit
 
 [Iban Ameztoy](https://erdosproblemaday.com/submission/jh0zs1) supplied the comparison table, including 111 at 180. [David Balsa](https://erdosproblemaday.com/submission/4dudx3) had previously given 110 at 180. See also the earlier examples of Reid Ryo Kawane in the [submission list](https://erdosproblemaday.com/problem/142), [OEIS A003005](https://oeis.org/A003005) and [the compilation credited to Cariboni](https://oeis.org/A003005/a003005.txt). We make no general priority claim.
 
-Javi Lopez directed the project. OpenAI Codex (Astra and parallel agents, GPT-6) developed and ran the search, wrote the proofs, verification code and text, and carried out the internal checks. No independent human review is claimed. The search used local swaps at a fixed cardinality, penalizing surviving progressions and discouraging immediate reversal. The certificates can be checked without the search.
+Javi Lopez directed the project. OpenAI Codex (Astra and parallel agents, GPT-6) developed and ran the search, wrote the proofs, verification code and text, and carried out the internal checks. No independent human review is claimed. The original search at endpoints up to 210 used local swaps at a fixed cardinality, penalizing surviving progressions and discouraging immediate reversal. The certificates can be checked without the search.
 
 The [upstream Basic.lean](https://github.com/google-deepmind/formal-conjectures/blob/46eee3e1f196a93e6e39056e7ca5157b0280baca/FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean) is reproduced unchanged from the Formal Conjectures Authors under the [Apache 2.0 license](LICENSE).

@@ -15,6 +15,15 @@ jobs:
           persist-credentials: false
       - run: sha256sum --strict -c SHA256SUMS
       - run: python3 -IBu check.py
+      - name: Check the independent-column appendix in two implementations
+        working-directory: columns25
+        run: |
+          set -euo pipefail
+          python3 -IB profile.py > "$RUNNER_TEMP/columns-python.csv"
+          c++ -std=c++20 -O3 direct.cpp -o "$RUNNER_TEMP/columns"
+          "$RUNNER_TEMP/columns" > "$RUNNER_TEMP/columns-direct.csv"
+          cmp profile.csv "$RUNNER_TEMP/columns-python.csv"
+          cmp profile.csv "$RUNNER_TEMP/columns-direct.csv"
 
   kernel:
     runs-on: ubuntu-24.04

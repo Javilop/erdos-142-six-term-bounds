@@ -25,7 +25,7 @@ def main():
                            if d and Path(d).is_dir() and Path(d).name == "lean")
     if not path:
         raise ValueError("use lake env in Mathlib")
-    flags = ["lean", "-j1", "-E", "hasSorry", "-DwarningAsError=true", "-Dformat.width=100000"]
+    flags = ["lean", "-j1", "-s65536", "-E", "hasSorry", "-DwarningAsError=true", "-Dformat.width=100000"]
     origin = Path.cwd()
     with tempfile.TemporaryDirectory() as work:
         os.chdir(work)
@@ -40,8 +40,8 @@ def main():
                 target.write_text(contents)
                 report = run(*flags, "-o", mod+".olean", str(target))
                 print("PASS compiled", mod)
-            bounds = {166: 104, 171: 106, 176: 109, 178: 110, 185: 114, 188: 115, 195: 119, 199: 121, 201: 122, 206: 126, 209: 127, 210: 127}
-            if report.count("depends on axioms:") != len(bounds):
+            bounds = {166: 104, 171: 106, 176: 109, 178: 110, 185: 114, 188: 115, 195: 119, 199: 121, 201: 122, 206: 126, 209: 127, 210: 127, 419: 233}
+            if report.count("depends on axioms:") != len(bounds)+2:
                 raise RuntimeError(report[-2000:])
             print(report.strip())
             desired = []
@@ -51,6 +51,13 @@ def main():
                 if len(found) != 1 or sorted(found[0].split(", ")) != ["Classical.choice", "Quot.sound", "propext"]:
                     raise RuntimeError(report[-2000:])
                 desired.append(f"example : {m} ≤ Set.IsAPOfLengthFree.maxCard 6 {n} := {target}")
+            for extra in ("after", "at420"):
+                target = "SixAP.N419." + extra
+                found = re.findall("'"+re.escape(target)+r"' depends on axioms: \[(.*?)\]", report)
+                if len(found) != 1 or sorted(found[0].split(", ")) != ["Classical.choice", "Quot.sound", "propext"]:
+                    raise RuntimeError(report[-2000:])
+            desired.extend(["example (n : ℕ) (h : 419 ≤ n) : 233 ≤ Set.IsAPOfLengthFree.maxCard 6 n := SixAP.N419.after n h",
+                            "example : 233 ≤ Set.IsAPOfLengthFree.maxCard 6 420 := SixAP.N419.at420"])
             Path("Interface.lean").write_text("import SixAP\n" + "\n".join(desired) + "\n")
             run(*flags, "-o", "Interface.olean", "Interface.lean")
             for mode in range(3):
@@ -61,7 +68,7 @@ def main():
                     length = 6 - (mode == 2)
                     bad.append(f"example : {value} ≤ Set.IsAPOfLengthFree.maxCard {length} {endpoint} := SixAP.N{n}.bound")
                 Path("Mutation.lean").write_text("import SixAP\n" + "\n".join(bad) + "\n")
-                altered = run(*flags, "Mutation.lean", expect=1)
+                altered = run(*flags, "-DmaxRecDepth=4096", "Mutation.lean", expect=1)
                 if altered.count("error:") != len(bounds) or altered.count("error: Type mismatch") != len(bounds):
                     raise RuntimeError(altered[-1400:])
             print("PASS exact maximum function,", 3*len(bounds), "type mismatch controls")
