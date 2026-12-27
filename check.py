@@ -1,0 +1,64 @@
+"""Independent finite checks for the witnesses. No external dependencies."""
+from itertools import combinations
+from pathlib import Path
+import hashlib
+import re
+
+BASE = Path(__file__).resolve().parent
+CASES = [(185, 114, 3330), (195, 119, 3705), (210, 127, 4305)]
+
+
+def verify(n, m, count, items, mask):
+    points = set(items)
+    if sorted(points) != items or len(points) != m or not all(1 <= i <= n for i in points):
+        raise ValueError("size, order or domain")
+    if sum(1 << i for i in points) != mask:
+        raise ValueError("mask")
+    steps = 0
+    for d in range(1, (n - 1) // 5 + 1):
+        for a in range(1, n - 5*d + 1):
+            steps += 1
+            if all(a+j*d in points for j in range(6)):
+                raise ValueError("progression")
+    if steps != count:
+        raise ValueError("number of progressions")
+    endpoints = 0
+    for a,b in combinations(items, 2):
+        endpoints += 1
+        if (b-a) % 5 == 0 and all(((5-i)*a+i*b)//5 in points for i in range(1,5)):
+            raise ValueError("endpoints")
+    return steps, endpoints
+
+
+def reject(reason, *case):
+    try:
+        verify(*case)
+    except ValueError as exc:
+        if str(exc) != reason:
+            raise
+        return
+    raise RuntimeError("negative control passed incorrectly")
+
+
+def main():
+    dep = BASE / "FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean"
+    if hashlib.sha256(dep.read_bytes()).hexdigest() != "0b4811b451b8d630e2a999f78fc1581c0f9d4609772d78ca2f864e18ae860fde":
+        raise RuntimeError("upstream file changed")
+    lean = (BASE / "SixAP.lean").read_text(encoding="utf-8")
+    masks = re.findall(r"namespace SixAP.N(\d+)\s+def mask : ℕ := (\d+)", lean)
+    if [int(n) for n,_ in masks] != [n for n,_,_ in CASES]:
+        raise RuntimeError("namespace list")
+    for (n,m,count),(_,bits) in zip(CASES,masks):
+        items = [int(x) for x in (BASE / f"witness{n}.txt").read_text().split()]
+        mask = int(bits)
+        steps, endpoints = verify(n,m,count,items,mask)
+        reject("size, order or domain", n,m+1,count,items,mask)
+        reject("mask", n,m,count,items,mask ^ 2)
+        spoiled = sorted(set(range(1,7)) | set(x for x in items if x>6))
+        spoiled = spoiled[:m]
+        reject("progression", n,m,count,spoiled,sum(1 << i for i in spoiled))
+        print(f"PASS r6({n}) >= {m}, {steps} progressions, {endpoints} endpoint pairs, 3 negative controls")
+
+
+if __name__ == "__main__":
+    main()
