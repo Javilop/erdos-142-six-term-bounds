@@ -5,7 +5,7 @@ import hashlib
 import re
 
 BASE = Path(__file__).resolve().parent
-CASES = [(166, 104, 2673), (171, 106, 2839), (176, 109, 3010), (178, 110, 3080), (185, 114, 3330), (188, 115, 3441), (195, 119, 3705), (199, 121, 3861), (201, 122, 3940), (206, 126, 4141), (209, 127, 4264), (210, 127, 4305), (419, 233, 17347), (420, 234, 17430)]
+CASES = [(152, 97, 2235), (166, 104, 2673), (171, 106, 2839), (176, 109, 3010), (178, 110, 3080), (185, 114, 3330), (188, 115, 3441), (195, 119, 3705), (199, 121, 3861), (201, 122, 3940), (206, 126, 4141), (209, 127, 4264), (210, 127, 4305), (419, 233, 17347), (420, 234, 17430)]
 
 
 def verify(n, m, count, items, mask):
@@ -52,6 +52,19 @@ def main():
         items = [int(x) for x in (BASE / f"witness{n}.txt").read_text().split()]
         mask = int(bits)
         steps, endpoints = verify(n,m,count,items,mask)
+        if n == 152:
+            columns = [[(i-1)//5 for i in items if (i-1)%5 == r] for r in range(5)]
+            if [len(c) for c in columns] != [7,21,23,23,23] or columns[0] != [0,10,26,27,28,29,30]:
+                raise ValueError("residue description")
+            if items[0] != 1 or items[-1] != 152 or endpoints != 4656:
+                raise ValueError("endpoints")
+            extended = set(items) | {142,147}
+            bad = [{a+j*d for j in range(6)} for d in range(1,31) for a in range(1,153-5*d)
+                   if all(a+j*d in extended for j in range(6))]
+            if (len(extended) != 99 or len(bad) != 25 or any(not row & {142,147} for row in bad)
+                    or not any(row & {142,147} == {142} for row in bad)
+                    or not any(row & {142,147} == {147} for row in bad)):
+                raise ValueError("two-deletion certificate")
         if n == 419:
             columns = [[(i-1)//5 for i in items if (i-1)%5 == r] for r in range(5)]
             if [len(c) for c in columns] != [57,57,5,57,57] or columns[2] != [0,2,5,82,83]:

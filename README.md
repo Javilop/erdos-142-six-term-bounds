@@ -1,19 +1,22 @@
-# Fourteen finite lower bounds for six-term progression-free sets
+# Fifteen finite lower bounds for six-term progression-free sets
 
-Javi Lopez · 27 December 2026 · [Erdős problem 142](https://erdosproblemaday.com/problem/142)
+Javi Lopez · 28 December 2026 · [Erdős problem 142](https://erdosproblemaday.com/problem/142)
 
 [Progression-free supports modulo prime squares](primesquares/README.md) studies length $p+1$ for nonzero steps, allowing repeated terms. The maximum is $(p-1)^2$ for every prime $5\le p<10^{11}$ by a Bernoulli criterion combined with the published prime search of Booker, Hathi, Mossinghoff and Trudgian. For universal constructions with at least fourteen independently variable columns modulo 25 and any fixed supplement, every resulting set has size at most 227 on 419 sites and 228 on 420 sites. The proof and finite checks are separate from the Lean certificate.
 
-**New bound, 28 December 2026.** A [234-element set](witness420.txt) gives $r_6(420)\ge234$, up from our earlier 233. The [Lean proof](SixAP.lean) gives `SixAP.N420.bound` at 420 and `SixAP.N420.after` for all larger endpoints. [Verify the witness](#direct-verification). This is a finite lower bound for [Erdős #142](https://erdosproblemaday.com/problem/142). The asymptotic question remains open.
+**New bound, 28 December 2026.** A [97-element set](witness152.txt) gives $r_6(152)\ge97$. The [SpareTokens frontier](https://sparetokens.ai/data/frontier.csv) listed 96 for this row when checked on 28 December. This is a comparison with that table. The construction uses four independently selected 23-element patterns on at most 31 sites in residue classes 2, 3, 4 and 0 modulo 5. Add 1, 51, 131, 136, 141, 146 and 151. Of these 99 integers, 142 and 147 together meet all 25 six-term progressions. Delete both. The certificate checks all 2,235 possible progressions and all 4,656 pairs of selected endpoints. The Lean theorem is `SixAP.N152.bound`.
+
+**Earlier on 28 December 2026.** A [234-element set](witness420.txt) gives $r_6(420)\ge234$, up from our earlier 233. The [Lean proof](SixAP.lean) gives `SixAP.N420.bound` at 420 and `SixAP.N420.after` for all larger endpoints. [Verify the witness](#direct-verification). This is a finite lower bound for [Erdős #142](https://erdosproblemaday.com/problem/142). The asymptotic question remains open.
 
 **Earlier on 28 December 2026.** A [233-element set](witness419.txt) in $[1,419]$ contains no six-term arithmetic progression with positive difference. Thus $r_6(420)\ge233$ as well. The [SpareTokens frontier](https://sparetokens.ai/data/frontier.csv) listed 232 as its best known value at 420 (row for problem 142 and $k=6$, 21 November 2026, checked on 27 December UTC). That entry was a CPU baseline. The present certificate increases this lower bound by one using one fewer site. These are two consequences of one construction. We make no claim of an exact maximum or of worldwide priority.
 
 The [separate appendix](columns25/README.md) computes the optimum for universal templates with exactly sixteen independent columns modulo 25 for every $N\ge102$, in terms of the two shorter interval maxima. It gives 224 at 419 and 225 at 420 for that restricted family. The proof uses a finite enumeration in Python and C++ and is separate from Lean.
 
-Let $r_6(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ that contains no nonconstant six-term arithmetic progression. The following fourteen files are explicit certificates. Each row is a lower bound. Optimality and the asymptotic questions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/46eee3e1f196a93e6e39056e7ca5157b0280baca/FormalConjectures/ErdosProblems/142.lean) remain open in this work.
+Let $r_6(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ that contains no nonconstant six-term arithmetic progression. The following fifteen files are explicit certificates. Each row is a lower bound. Optimality and the asymptotic questions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/46eee3e1f196a93e6e39056e7ca5157b0280baca/FormalConjectures/ErdosProblems/142.lean) remain open in this work.
 
 | Endpoint $N$ | Size attained | Earlier size in [jh0zs1](https://erdosproblemaday.com/submission/jh0zs1) | Progressions checked | Lean theorem |
 |---:|---:|---:|---:|---|
+| 152 | [97](witness152.txt) | — | 2,235 | `SixAP.N152.bound` |
 | 166 | [104](witness166.txt) | — | 2,673 | `SixAP.N166.bound` |
 | 171 | [106](witness171.txt) | — | 2,839 | `SixAP.N171.bound` |
 | 176 | [109](witness176.txt) | — | 3,010 | `SixAP.N176.bound` |
@@ -47,6 +50,12 @@ Deleting 414 removes all three. This removes index 82 from column 3 and leaves c
 
 The [witness at 420](witness420.txt) and its Lean encoding are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The search at 420 used its own randomized pool. The earlier discovery of a useful column structure at 419 used OEIS examples, credited below.
 
+## Search for the witness at 152
+
+The search used the same [OEIS example file](https://oeis.org/A003005/a003005.txt) as below. The file credits [S. S. Wagstaff, 1972](https://doi.org/10.1090/S0025-5718-1972-0325500-5) for lengths 7 through 52, and Shao, Deng, Liang and Xu for 53 through 141. Starting patterns for this search used lengths 29, 30, 31, 32, 33, 35, 36, 37, 40, 41 and 68. Shifts, truncations and reflections gave 32 starting masks of size 23. After exchanges we had 889 masks on 31 sites. As a cross-check, scanning all 7,888,725 choices of eight omitted positions gave the same 889 masks.
+
+For a reproducible description of the final choice, add 142 and 147 back to the witness. For each of the four nonzero residues of $x-1$ modulo 5, read off the 23 indices $\lfloor(x-1)/5\rfloor$. The remaining residue contributes seven entries. Allowing two deletions during the search made it possible to use those four large patterns. The [witness at 152](witness152.txt) and its Lean encoding are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Search for the witness at 419
 
 The search used [entry A003005 of The Online Encyclopedia of Integer Sequences](https://oeis.org/A003005), OEIS Foundation Inc., and specifically [Fausto A. C. Cariboni's list of example sets](https://oeis.org/A003005/a003005.txt) dated 20 May 2018. The file credits the values for lengths 53 through 141 to [Z. Shao, F. Deng, M. Liang and X. Xu (2012)](https://doi.org/10.1016/j.jcss.2011.09.003). The [OEIS terms](https://oeis.org/wiki/The_OEIS_End-User_License_Agreement) specify [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -73,7 +82,7 @@ for d in range(1, (N-1)//5 + 1):
         assert any(a+i*d not in S for i in range(6))
 ```
 
-Run `python3 -IBu check.py` from the repository root. This checks all 77,366 progressions and independently tries every pair of selected endpoints. It reconstructs the Lean bit masks from the fourteen files and rejects changes to size, mask and progression-freeness.
+Run `python3 -IBu check.py` from the repository root. This checks all 79,601 progressions and independently tries every pair of selected endpoints. It reconstructs the Lean bit masks from the fifteen files and rejects changes to size, mask and progression-freeness.
 
 ## Lean certificate
 
@@ -85,12 +94,12 @@ The [workflow](.github/workflows/verify.yml) runs the direct checks and recompil
 lake env python3 -IBu /path/to/erdos-142-six-term-bounds/replay.py
 ```
 
-The script audits the axioms of the fourteen bounds and three corollaries for the last two witnesses, requires type errors on changes to the size, interval endpoint and length in each of the fourteen bounds, and runs `leanchecker --fresh` on the interface. A type mismatch tests the interface, without drawing a conclusion about the truth of a stronger bound.
+The script audits the axioms of the fifteen bounds and three corollaries for the last two witnesses, requires type errors on changes to the size, interval endpoint and length in each of the fifteen bounds, and runs `leanchecker --fresh` on the interface. A type mismatch tests the interface, without drawing a conclusion about the truth of a stronger bound.
 
 ## Context and credit
 
 [Iban Ameztoy](https://erdosproblemaday.com/submission/jh0zs1) supplied the comparison table, including 111 at 180. [David Balsa](https://erdosproblemaday.com/submission/4dudx3) had previously given 110 at 180. See also the earlier examples of Reid Ryo Kawane in the [submission list](https://erdosproblemaday.com/problem/142), [OEIS A003005](https://oeis.org/A003005) and [the compilation credited to Cariboni](https://oeis.org/A003005/a003005.txt). We make no general priority claim.
 
-Javi Lopez directed the project. OpenAI Codex (Astra and parallel agents, GPT-6) developed and ran the search, wrote the proofs, verification code and text, and carried out the internal checks. No independent human review is claimed. The original search at endpoints up to 210 used local swaps at a fixed cardinality, penalizing surviving progressions and discouraging immediate reversal. The certificates can be checked without the search.
+Javi Lopez directed the project. OpenAI Codex (Astra and parallel agents, GPT-6) developed and ran the search, wrote the proofs, verification code and text, and carried out the internal checks. No independent human review is claimed. The original search at endpoints 166 through 210 used local swaps at a fixed cardinality, penalizing surviving progressions and discouraging immediate reversal. The certificates can be checked without the search.
 
 The [upstream Basic.lean](https://github.com/google-deepmind/formal-conjectures/blob/46eee3e1f196a93e6e39056e7ca5157b0280baca/FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean) is reproduced unchanged from the Formal Conjectures Authors under the [Apache 2.0 license](LICENSE).

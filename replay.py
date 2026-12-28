@@ -40,7 +40,7 @@ def main():
                 target.write_text(contents)
                 report = run(*flags, "-o", mod+".olean", str(target))
                 print("PASS compiled", mod)
-            bounds = {166: 104, 171: 106, 176: 109, 178: 110, 185: 114, 188: 115, 195: 119, 199: 121, 201: 122, 206: 126, 209: 127, 210: 127, 419: 233, 420: 234}
+            bounds = {152: 97, 166: 104, 171: 106, 176: 109, 178: 110, 185: 114, 188: 115, 195: 119, 199: 121, 201: 122, 206: 126, 209: 127, 210: 127, 419: 233, 420: 234}
             if report.count("depends on axioms:") != len(bounds)+3:
                 raise RuntimeError(report[-2000:])
             print(report.strip())
