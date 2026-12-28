@@ -1,14 +1,16 @@
-# Thirteen finite lower bounds for six-term progression-free sets
+# Fourteen finite lower bounds for six-term progression-free sets
 
 Javi Lopez · 27 December 2026 · [Erdős problem 142](https://erdosproblemaday.com/problem/142)
 
 [Progression-free supports modulo prime squares](primesquares/README.md) studies length $p+1$ for nonzero steps, allowing repeated terms. The maximum is $(p-1)^2$ for every prime $5\le p<10^{11}$ by a Bernoulli criterion combined with the published prime search of Booker, Hathi, Mossinghoff and Trudgian. For universal constructions with at least fourteen independently variable columns modulo 25 and any fixed supplement, every resulting set has size at most 227 on 419 sites and 228 on 420 sites. The proof and finite checks are separate from the Lean certificate.
 
-**Update, 28 December 2026.** A [233-element set](witness419.txt) in $[1,419]$ contains no six-term arithmetic progression with positive difference. Thus $r_6(420)\ge233$ as well. The [SpareTokens frontier](https://sparetokens.ai/data/frontier.csv) listed 232 as its best known value at 420 (row for problem 142 and $k=6$, 21 November 2026, checked on 27 December UTC). That entry was a CPU baseline. The present certificate increases this lower bound by one using one fewer site. These are two consequences of one construction. We make no claim of an exact maximum or of worldwide priority.
+**New bound, 28 December 2026.** A [234-element set](witness420.txt) gives $r_6(420)\ge234$, up from our earlier 233. The [Lean proof](SixAP.lean) gives `SixAP.N420.bound` at 420 and `SixAP.N420.after` for all larger endpoints. [Verify the witness](#direct-verification). This is a finite lower bound for [Erdős #142](https://erdosproblemaday.com/problem/142). The asymptotic question remains open.
+
+**Earlier on 28 December 2026.** A [233-element set](witness419.txt) in $[1,419]$ contains no six-term arithmetic progression with positive difference. Thus $r_6(420)\ge233$ as well. The [SpareTokens frontier](https://sparetokens.ai/data/frontier.csv) listed 232 as its best known value at 420 (row for problem 142 and $k=6$, 21 November 2026, checked on 27 December UTC). That entry was a CPU baseline. The present certificate increases this lower bound by one using one fewer site. These are two consequences of one construction. We make no claim of an exact maximum or of worldwide priority.
 
 The [separate appendix](columns25/README.md) computes the optimum for universal templates with exactly sixteen independent columns modulo 25 for every $N\ge102$, in terms of the two shorter interval maxima. It gives 224 at 419 and 225 at 420 for that restricted family. The proof uses a finite enumeration in Python and C++ and is separate from Lean.
 
-Let $r_6(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ that contains no nonconstant six-term arithmetic progression. The following thirteen files are explicit certificates. Each row is a lower bound. Optimality and the asymptotic questions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/46eee3e1f196a93e6e39056e7ca5157b0280baca/FormalConjectures/ErdosProblems/142.lean) remain open in this work.
+Let $r_6(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ that contains no nonconstant six-term arithmetic progression. The following fourteen files are explicit certificates. Each row is a lower bound. Optimality and the asymptotic questions in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/46eee3e1f196a93e6e39056e7ca5157b0280baca/FormalConjectures/ErdosProblems/142.lean) remain open in this work.
 
 | Endpoint $N$ | Size attained | Earlier size in [jh0zs1](https://erdosproblemaday.com/submission/jh0zs1) | Progressions checked | Lean theorem |
 |---:|---:|---:|---:|---|
@@ -25,10 +27,27 @@ Let $r_6(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ that contains n
 | 209 | [127](witness209.txt) | — | 4,264 | `SixAP.N209.bound` |
 | 210 | [127](witness210.txt) | — | 4,305 | `SixAP.N210.bound` |
 | 419 | [233](witness419.txt) | — | 17,347 | `SixAP.N419.bound` |
+| 420 | [234](witness420.txt) | — | 17,430 | `SixAP.N420.bound` |
 
 The two direct comparisons each improve the cited table by one. A dash means that the table has no entry at this endpoint. Sizes at different endpoints need not be independent gains. For instance, a set of size 127 in $[1,209]$ also works at 210. We keep the original separate witness there. The table gives no assertion of novelty for intermediate endpoints that might follow by truncating other constructions.
 
-## Search for the larger witness
+## Construction at 420
+
+In zero-based coordinates, split the interval into the five columns $5i+j$, with $0\le i<84$ and $0\le j<5$. Start with indices $0,76,79,80,81,82,83$ in column 0. Choose four sets of 57 indices for columns 1 through 4. In addition to choosing these sets jointly, allow one deletion in any of the four columns. The search uses a separate variable for this deletion. A progression with step coprime to five must either be missed already or contain the deletion. The selected columns came from a pool of 2,918 sets of 57 on 84 sites obtained by randomized local search with penalties for surviving progressions. The pool is not claimed to be complete.
+
+The following short certificate describes the last step without requiring the search. Use the one-based coordinates of the file. Put 414 back into the set. The resulting 235 points contain exactly three six-term progressions.
+
+| First term | Step | Progression |
+| ---: | ---: | --- |
+| 409 | 1 | 409, 410, 411, 412, 413, 414 |
+| 410 | 2 | 410, 412, 414, 416, 418, 420 |
+| 398 | 4 | 398, 402, 406, 410, 414, 418 |
+
+Deleting 414 removes all three. This removes index 82 from column 3 and leaves column sizes $7+57+57+56+57=234$. The check below reconstructs the three rows and tests the final set directly. By the [prime-square appendix](primesquares/README.md), no output of the universal templates considered there with at least fourteen free columns modulo 25 can exceed 228 at this endpoint.
+
+The [witness at 420](witness420.txt) and its Lean encoding are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The search at 420 used its own randomized pool. The earlier discovery of a useful column structure at 419 used OEIS examples, credited below.
+
+## Search for the witness at 419
 
 The search used [entry A003005 of The Online Encyclopedia of Integer Sequences](https://oeis.org/A003005), OEIS Foundation Inc., and specifically [Fausto A. C. Cariboni's list of example sets](https://oeis.org/A003005/a003005.txt) dated 20 May 2018. The file credits the values for lengths 53 through 141 to [Z. Shao, F. Deng, M. Liang and X. Xu (2012)](https://doi.org/10.1016/j.jcss.2011.09.003). The [OEIS terms](https://oeis.org/wiki/The_OEIS_End-User_License_Agreement) specify [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -42,11 +61,11 @@ The new witness data in [witness419.txt](witness419.txt), including the same dat
 
 ## Direct verification
 
-Read a progression in increasing order. Its first term $a$ and common difference $d$ satisfy $1\le d\le\lfloor(N-1)/5\rfloor$ and $1\le a\le N-5d$. These conditions also suffice to place all six terms in the interval. This is the entire check for one row, illustrated at 419.
+Read a progression in increasing order. Its first term $a$ and common difference $d$ satisfy $1\le d\le\lfloor(N-1)/5\rfloor$ and $1\le a\le N-5d$. These conditions also suffice to place all six terms in the interval. This is the entire check for one row, illustrated at 420.
 
 ```python
 from pathlib import Path
-N, m = 419, 233
+N, m = 420, 234
 S = set(map(int, Path(f"witness{N}.txt").read_text().split()))
 assert len(S) == m and S <= set(range(1, N+1))
 for d in range(1, (N-1)//5 + 1):
@@ -54,7 +73,7 @@ for d in range(1, (N-1)//5 + 1):
         assert any(a+i*d not in S for i in range(6))
 ```
 
-Run `python3 -IBu check.py` from the repository root. This checks all 59,936 progressions and independently tries every pair of selected endpoints. It reconstructs the Lean bit masks from the thirteen files and rejects changes to size, mask and progression-freeness.
+Run `python3 -IBu check.py` from the repository root. This checks all 77,366 progressions and independently tries every pair of selected endpoints. It reconstructs the Lean bit masks from the fourteen files and rejects changes to size, mask and progression-freeness.
 
 ## Lean certificate
 
@@ -66,7 +85,7 @@ The [workflow](.github/workflows/verify.yml) runs the direct checks and recompil
 lake env python3 -IBu /path/to/erdos-142-six-term-bounds/replay.py
 ```
 
-The script audits the axioms of the thirteen bounds and two corollaries for the new witness, requires type errors on changes to the size, interval endpoint and length in each of the thirteen bounds, and runs `leanchecker --fresh` on the interface. A type mismatch tests the interface, without drawing a conclusion about the truth of a stronger bound.
+The script audits the axioms of the fourteen bounds and three corollaries for the last two witnesses, requires type errors on changes to the size, interval endpoint and length in each of the fourteen bounds, and runs `leanchecker --fresh` on the interface. A type mismatch tests the interface, without drawing a conclusion about the truth of a stronger bound.
 
 ## Context and credit
 

@@ -5,7 +5,7 @@ import hashlib
 import re
 
 BASE = Path(__file__).resolve().parent
-CASES = [(166, 104, 2673), (171, 106, 2839), (176, 109, 3010), (178, 110, 3080), (185, 114, 3330), (188, 115, 3441), (195, 119, 3705), (199, 121, 3861), (201, 122, 3940), (206, 126, 4141), (209, 127, 4264), (210, 127, 4305), (419, 233, 17347)]
+CASES = [(166, 104, 2673), (171, 106, 2839), (176, 109, 3010), (178, 110, 3080), (185, 114, 3330), (188, 115, 3441), (195, 119, 3705), (199, 121, 3861), (201, 122, 3940), (206, 126, 4141), (209, 127, 4264), (210, 127, 4305), (419, 233, 17347), (420, 234, 17430)]
 
 
 def verify(n, m, count, items, mask):
@@ -58,6 +58,17 @@ def main():
                 raise ValueError("residue description")
             if items[0] != 1 or items[-1] != 419 or endpoints != 27028:
                 raise ValueError("endpoints")
+        if n == 420:
+            columns = [[(i-1)//5 for i in items if (i-1)%5 == r] for r in range(5)]
+            if [len(c) for c in columns] != [7,57,57,56,57] or columns[0] != [0,76,79,80,81,82,83]:
+                raise ValueError("residue description")
+            if items[0] != 1 or items[-1] != 420 or endpoints != 27261:
+                raise ValueError("endpoints")
+            extended = set(items) | {414}
+            bad = [(a,d) for d in range(1,84) for a in range(1,421-5*d)
+                   if all(a+j*d in extended for j in range(6))]
+            if len(extended) != 235 or bad != [(409,1), (410,2), (398,4)]:
+                raise ValueError("one-deletion certificate")
         reject("size, order or domain", n,m+1,count,items,mask)
         reject("mask", n,m,count,items,mask ^ 2)
         spoiled = sorted(set(range(1,7)) | set(x for x in items if x>6))

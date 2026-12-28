@@ -40,8 +40,8 @@ def main():
                 target.write_text(contents)
                 report = run(*flags, "-o", mod+".olean", str(target))
                 print("PASS compiled", mod)
-            bounds = {166: 104, 171: 106, 176: 109, 178: 110, 185: 114, 188: 115, 195: 119, 199: 121, 201: 122, 206: 126, 209: 127, 210: 127, 419: 233}
-            if report.count("depends on axioms:") != len(bounds)+2:
+            bounds = {166: 104, 171: 106, 176: 109, 178: 110, 185: 114, 188: 115, 195: 119, 199: 121, 201: 122, 206: 126, 209: 127, 210: 127, 419: 233, 420: 234}
+            if report.count("depends on axioms:") != len(bounds)+3:
                 raise RuntimeError(report[-2000:])
             print(report.strip())
             desired = []
@@ -51,13 +51,13 @@ def main():
                 if len(found) != 1 or sorted(found[0].split(", ")) != ["Classical.choice", "Quot.sound", "propext"]:
                     raise RuntimeError(report[-2000:])
                 desired.append(f"example : {m} ≤ Set.IsAPOfLengthFree.maxCard 6 {n} := {target}")
-            for extra in ("after", "at420"):
-                target = "SixAP.N419." + extra
+            for target in ("SixAP.N419.after", "SixAP.N419.at420", "SixAP.N420.after"):
                 found = re.findall("'"+re.escape(target)+r"' depends on axioms: \[(.*?)\]", report)
                 if len(found) != 1 or sorted(found[0].split(", ")) != ["Classical.choice", "Quot.sound", "propext"]:
                     raise RuntimeError(report[-2000:])
             desired.extend(["example (n : ℕ) (h : 419 ≤ n) : 233 ≤ Set.IsAPOfLengthFree.maxCard 6 n := SixAP.N419.after n h",
-                            "example : 233 ≤ Set.IsAPOfLengthFree.maxCard 6 420 := SixAP.N419.at420"])
+                            "example : 233 ≤ Set.IsAPOfLengthFree.maxCard 6 420 := SixAP.N419.at420",
+                            "example (n : ℕ) (h : 420 ≤ n) : 234 ≤ Set.IsAPOfLengthFree.maxCard 6 n := SixAP.N420.after n h"])
             Path("Interface.lean").write_text("import SixAP\n" + "\n".join(desired) + "\n")
             run(*flags, "-o", "Interface.olean", "Interface.lean")
             for mode in range(3):
