@@ -34,6 +34,23 @@ Let $r_6(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ that contains n
 
 The two direct comparisons each improve the cited table by one. A dash means that the table has no entry at this endpoint. Sizes at different endpoints need not be independent gains. For instance, a set of size 127 in $[1,209]$ also works at 210. We keep the original separate witness there. The table gives no assertion of novelty for intermediate endpoints that might follow by truncating other constructions.
 
+## A benchmark modulo 5
+
+The [EPAD review of the 419 witness](https://erdosproblemaday.com/submission/hz6evd) points out a useful comparison. Group the sites by $j=(x-1)\bmod 5$ and write $x-1=5i+j$. The five column lengths are $84,84,84,84,83$ at 419 and all 84 at 420. Leave any one column empty and choose a six-term-progression-free set of indices $i$ independently in each other column. A step divisible by 5 stays in a single column. Every other step visits all five residues, so the progression meets the empty column.
+
+[OEIS A003005, rows 83 and 84](https://oeis.org/A003005/b003005.txt) gives $r_6(83)=r_6(84)=57$. [Cariboni's list of examples](https://oeis.org/A003005/a003005.txt) credits these values to [Shao, Deng, Liang and Xu (2012)](https://doi.org/10.1016/j.jcss.2011.09.003). Thus **228 is the maximum with a missing residue modulo 5** at either endpoint. The upper bound uses the tabulated maxima. Both files below give direct examples of size $4\cdot57=228$ after simple edits.
+
+In particular, a six-term-progression-free set of size $228+t$ with $t>0$ must put at least $t$ points in **each** column, since the other four hold at most 228. The 419 witness attains this minimum in column 2.
+
+| Witness | Column sizes in order $0,1,2,3,4$ | Gain over 228 |
+| --- | --- | ---: |
+| [233 at 419](witness419.txt) | 57, 57, 5, 57, 57 | 5 |
+| [234 at 420](witness420.txt) | 7, 57, 57, 56, 57 | 6 |
+
+To recover the 228-point examples, remove column 2 at 419. At 420 remove column 0 and restore site 414 in column 3. The second construction thus gains seven points at the cost of one. At 420 the two witnesses improve the cited [SpareTokens](https://sparetokens.ai/data/frontier.csv) value of 232 by one and two, respectively.
+
+The [modulo 25 templates](columns25/README.md) require independent choices in the finer residue classes. A progression of step 5 stays inside one column modulo 5 but visits all five of its subcolumns modulo 25. Avoiding such progressions already couples the subcolumns here.
+
 ## Construction at 420
 
 In zero-based coordinates, split the interval into the five columns $5i+j$, with $0\le i<84$ and $0\le j<5$. Start with indices $0,76,79,80,81,82,83$ in column 0. Choose four sets of 57 indices for columns 1 through 4. In addition to choosing these sets jointly, allow one deletion in any of the four columns. The search uses a separate variable for this deletion. A progression with step coprime to five must either be missed already or contain the deletion. The selected columns came from a pool of 2,918 sets of 57 on 84 sites obtained by randomized local search with penalties for surviving progressions. The pool is not claimed to be complete.
