@@ -1,0 +1,528 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Progression-free supports modulo prime squares},
+  pdfauthor={Javi Lopez}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\parskip}{2pt}
+\title{Progression-free supports modulo prime squares\\
+\large Independent columns for six-term progressions}
+\author{Javi Lopez}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+Let $M_p$ be the maximum size of a subset of $\Z/p^2\Z$ avoiding
+$a,a+D,\ldots,a+pD$ for every nonzero $D$, including steps of order $p$.
+For primes $p\ge5$ we have $(p-1)^2\le M_p\le(p-1)^2+1$.
+Equality at the lower end follows if either of two Bernoulli residues
+is nonzero. Combining this criterion with a computation of Booker,
+Hathi, Mossinghoff and Trudgian gives $M_p=(p-1)^2$ for every
+prime $5\le p<10^{11}$. For six-term progressions in intervals,
+every set obtained by a universal choice of at least fourteen
+independent columns modulo $25$ with a fixed supplement has size
+at most $227$ on $419$ sites and $228$ on $420$ sites.
+\end{abstract}
+
+\section{The one-point gap}
+
+Write $\alpha(n,k)$ for the maximum size of a subset of $\Z/n\Z$
+containing no sequence of length $k$ in arithmetic progression with
+nonzero step. We follow Halbeisen and Halbeisen \cite{HH} in allowing
+repeated terms. They proved $\alpha(p^2,p)=(p-1)^2$ for every prime $p$
+\cite[Theorem~2.5]{HH}. We study $M_p=\alpha(p^2,p+1)$.
+A step of order $p$ now repeats the initial point. Excluding such
+steps would change the problem considerably. Deleting a single residue
+class modulo $p$ would then leave $p(p-1)$ admissible points.
+
+Use the Bernoulli numbers given by $B_0=1$ and
+$\sum_{k=0}^r\binom{r+1}{k}B_k=0$ for $r\ge1$.
+In particular $B_1=-1/2$ and $B_2=1/6$.
+
+\begin{theorem}\label{main}
+For every prime $p\ge5$,
+\[
+                 (p-1)^2\le M_p\le(p-1)^2+1 .
+\]
+The lower bound is exact if $B_{p-3}\not\equiv0\pmod p$, or if
+$p\ge7$ and $B_{p-5}\not\equiv0\pmod p$. Any admissible set of
+size $(p-1)^2+1$ has at least six residue classes modulo $p$
+each missing exactly one element.
+\end{theorem}
+
+\begin{corollary}\label{range}
+For every prime $5\le p<10^{11}$ one has $M_p=(p-1)^2$.
+\end{corollary}
+
+We first explain the arithmetic behind Corollary~\ref{range}.
+The proof of Theorem~\ref{main} follows in Sections~\ref{fibres}
+and~\ref{exception}. Section~\ref{interval} treats the interval
+application. Its finite checks are independent of the large prime search.
+
+\subsection{From digit sums to Bernoulli numbers}
+
+For $0\le j<p$ define $q(j)=(j^p-j)/p\bmod p$ by integer division
+using that representative. For any integer $m$ put
+\[
+ C_m=\sum_{j=1}^{p-1} q(j)j^{-m}\quad\text{in }\F .
+\]
+The index $p-2$ will give a nonzero sum for every $p\ge5$.
+
+\begin{lemma}\label{arith}
+For odd $3\le m\le p-2$ one has
+$C_m=B_{p-m}/m$ in $\F$. In particular $C_{p-2}=-1/12$.
+\end{lemma}
+
+\begin{proof}
+Put $n=p-m$, so that $2\le n\le p-3$. The lifts
+$\widehat{j}=j^p\bmod p^2$ form a multiplicative group as $j$ runs
+over the nonzero residues modulo $p$. Indeed $p$th powers of
+congruent integers modulo $p$ agree modulo $p^2$ by the binomial
+theorem, and $\widehat{j}\equiv j\bmod p$. Some $u\in\F^\times$ satisfies
+$u^n\ne1$ in $\F$ since $n<p-1$. Multiplication by its lift permutes
+the group, and $\widehat{u}^{\,n}-1$ is invertible modulo $p^2$. Thus
+\[
+ 0\equiv\sum_{j=1}^{p-1}\widehat{j}^{\,n}
+  \equiv \sum_{j=1}^{p-1}j^n + np C_m\pmod{p^2},
+\]
+using $\widehat{j}=j+p q(j)\bmod p^2$ and
+$n-1\equiv-m\bmod(p-1)$. By the defining recurrence, the
+denominators of $B_0,\ldots,B_n$ are prime to $p$. Faulhaber's formula
+therefore gives
+\[
+  \sum_{j=1}^{p-1} j^n
+    =\frac{1}{n+1}\sum_{k=0}^n\binom{n+1}{k}B_k p^{n+1-k}
+    \equiv pB_n\pmod{p^2}.
+\]
+Dividing by $p$ yields $C_m=-B_n/n=B_{p-m}/m$ modulo $p$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{range} assuming Theorem~\ref{main}]
+For $p\ge5$, a prime $p$ is a Wolstenholme prime precisely when
+$B_{p-3}\equiv0\pmod p$ \cite[eq.~(1.2) and the text following it]{BHMT}.
+By \cite[Theorem~1.1]{BHMT} the only such primes below $10^{11}$
+are $16843$ and $2124679$. The companion program
+\texttt{moments.py} checks primality by trial division and evaluates
+the defining sums directly. Each $q(j)$ is obtained by reducing $j^p$
+modulo $p^2$ before subtracting $j$ and dividing by $p$.
+\[
+\begin{array}{c|rr}
+ p&C_3&C_5\\\hline
+ 5&2&\text{--}\\
+ 7&1&4\\
+ 11&5&1\\
+ 16843&0&9662\\
+ 2124679&0&531754
+\end{array}
+\]
+The first three rows also check the sign and factor in
+Lemma~\ref{arith} against exact rational Bernoulli numbers.
+At both exceptional primes $C_5\ne0$, so Theorem~\ref{main}
+applies throughout the stated range. The exhaustive prime search is due
+to Booker, Hathi, Mossinghoff and Trudgian \cite{BHMT}.
+\end{proof}
+
+\section{An identity at the endpoints}\label{fibres}
+
+A \emph{fibre} is a residue class modulo $p$ in $\Z/p^2\Z$.
+Omitting one entire fibre and one point in each remaining fibre
+leaves $(p-1)^2$ admissible points. Every unit step visits every
+fibre, and every nonzero step divisible by $p$ visits every point
+of one fibre. This gives the lower bound in Theorem~\ref{main}.
+
+Fix an admissible set and call the omitted points \emph{holes}.
+Let $h_x$ count the holes in fibre $x\in\F$. We have $h_x\ge1$.
+To study a possible improvement on the construction, suppose
+$h=\sum_x h_x\le 2p-2$. Let $L=\{x:h_x=1\}$. Since
+$h\ge |L|+2(p-|L|)$, we have $|L|\ge2$.
+
+\subsection{The geometric bound}
+
+One can already see $h\ge2p-2$ by adapting the affine plane
+argument in \cite[Theorem~2.5]{HH}. Choose $i\in L$, a lift $a$
+of $i$, and a lift $D$ of some $d\in\F^\times$. For $0\le j<p$ put
+\[
+ B_j^*=\{u\in\F:a+jD+pu\text{ is a hole}\}.
+\]
+Represent the holes in $\F^2$ by $(j,u)$ with $u\in B_j^*$.
+Write $B_0^*=\{b_i\}$ and add the point $(0,b_i-d)$.
+Every vertical line already meets a hole. Each line $u=X+jY$
+corresponds to the first $p$ terms of the progression with start
+$a+pX$ and step $D+pY$. If none is a hole, the last term
+$a+p(X+d)$ must be a hole, so $X=b_i-d$. That line meets the
+added point. The affine blocking theorem of Jamison \cite[Theorem~1]{J}
+and Brouwer and Schrijver \cite{BS} gives $h+1\ge2p-1$.
+
+The following coefficient calculation gives the same bound and an
+additional identity needed in the equality case. All digit sums and
+polynomial calculations below take place over $\F$.
+
+\subsection{The next coefficient}
+
+Keep the coordinates above. Let $T$ be the sum of all the digits
+in the $B_j^*$, with multiplicity. For $x=i+jd\in L$ denote the only
+member of $B_j^*$ by $b_x$. Put
+\[
+ W(X)=\prod_{x\in\F}(X-x)^{h_x-1}.
+\]
+\begin{lemma}\label{endpoint}
+We have $h=2p-2$ and
+\begin{equation}\label{eq:key}
+       T+b_i-\sum_{x\in L}(x-i)W(x)b_x=d.
+\end{equation}
+In particular the upper bound in Theorem~\ref{main} holds.
+\end{lemma}
+
+\begin{proof}
+Consider
+\[
+ P_0(X,Y)=\prod_{j=1}^{p-1}\prod_{u\in B_j^*}(X+jY-u),
+ \qquad S(X)=\sum_{Y\in\F}P_0(X,Y).
+\]
+The progression with start $a+pX$ and step $D+pY$ has endpoint
+digits $X$ and $X+d$ in fibre $i$. For $X$ other than $b_i,b_i-d$
+both endpoints belong to the set. Thus an interior term must be
+absent for every $Y$, giving at least $p-2$ roots of $S$. Since $\deg P_0=h-1<2(p-1)$, summation over $Y$
+selects $-[Y^{p-1}]P_0$. Each interior fibre has a hole, and the product
+of one homogeneous factor $X+jY$ from each is $X^{p-1}-Y^{p-1}$.
+The top homogeneous part of $P_0$ is therefore
+$X^{p-1}-Y^{p-1}$ times a homogeneous polynomial of degree $h-p<p-1$
+monic in $X$. Hence $S$ is monic of degree $h-p$. This forces
+$h=2p-2$. Its roots are all field elements except $b_i,b_i-d$,
+so $[X^{p-3}]S=2b_i-d$.
+
+To extract the same coefficient from the product, put
+\[
+ E(z)=\prod_{\ell=1}^{p-1}(1+\ell z)^{h_{i+\ell d}-1}.
+\]
+Choosing $-u$ from one factor at $j$ contributes $u$ times
+\[
+ [z^{p-1}]\frac{(1-z^{p-1})E(z)}{1+jz}
+       =-1+E(-1/j)=-1+(x-i)W(x),\qquad x=i+jd .
+\]
+To see this, expand $(1+jz)^{-1}$ as a formal power series.
+The coefficient of $z^{p-1}$ in $E(z)/(1+jz)$ is $E(-1/j)$
+since $(-j)^{p-1}=1$. Also $\deg E=p-2$ and $E(-1/j)=(jd)^{-(p-2)}W(x)$. The terms
+with $W(x)\ne0$ occur exactly at $x\in L$. Summing the contributions
+gives $-(T-b_i)+\sum_{x\in L}(x-i)W(x)b_x$. Equating this to
+$2b_i-d$ proves \eqref{eq:key}.
+\end{proof}
+
+The case $L=\{i,k\}$ is already impossible. Take $d=k-i$.
+Since $h_x=2$ for every $x\notin L$ and $W(X)=(X^p-X)/((X-i)(X-k))$, we have
+$W(i)=1/d$ and $W(k)=-1/d$. Thus \eqref{eq:key} reads
+$T+b_i+b_k=d$. Repeat with $a+D$ in place of $a$ and the same step
+lift $D$. Only the digit in fibre $i$ changes, decreasing by $d$.
+The equation now has the same right side and a left side diminished
+by $2d$, a contradiction.
+
+\subsection{Varying the direction}
+
+\begin{lemma}\label{mom}
+For $3\le m\le p-2$ with $C_m\ne0$ one has, for every $i\in L$,
+\begin{equation}\label{eq:m}
+  E_m(i):=\sum_x h_x(x-i)^m-\sum_x W(x)(x-i)^{m+1}=0 .
+\end{equation}
+For odd $m$ in this range, $E_m(i)$ as a polynomial in $i$
+has degree $m$ with leading coefficient $1-m$. In particular
+$|L|\le m$ if such an odd index satisfies $C_m\ne0$.
+\end{lemma}
+
+\begin{proof}
+Write $\widehat{x}=x^p\bmod p^2$ using any integer representative
+of $x$. This is independent of the representative by the binomial
+theorem. Record each hole in fibre $x$ as $\widehat{x}+pu$.
+For \eqref{eq:key} take $a=\widehat{i}$ and $D=\widehat{d}$.
+In the new coordinates the digit of each hole in fibre $x=i+jd$
+increases relative to $u$ by
+\[
+ \frac{(i+jd)^p-i^p-jd^p}{p}
+  =\sum_{r=1}^{p-1}\frac{\binom p r}{p}i^{p-r}(x-i)^r+d q(j)
+       \pmod p .
+\]
+For fixed $i,x$, only the last term varies with $d$.
+Multiply \eqref{eq:key} by $d^{m-1}$ and sum over $d\ne0$.
+The terms independent of $d$ and the entire right side vanish since
+$\sum d^{m-1}=\sum d^m=0$. There is no shift at $x=i$. Elsewhere,
+using $d=(x-i)/j$ gives $\sum_d d^m q(j)=(x-i)^m C_m$.
+We obtain $C_m E_m(i)=0$ and hence \eqref{eq:m}. For the leading coefficient note that
+$\sum h_x=-2$, $\sum W(x)=0$, and $\sum xW(x)=-1$, since $W$ is
+monic of degree $p-2$. The term in $i^{m+1}$ vanishes.
+For odd $m$ the coefficient of $i^m$ is $2-(m+1)=1-m$, nonzero
+in the given range. The root bound follows.
+\end{proof}
+
+\section{Excluding small exceptional configurations}\label{exception}
+
+\subsection{A moment that never vanishes}
+
+Recall that $C_{p-2}=-1/12$ by Lemma~\ref{arith}. Thus
+\eqref{eq:m} is always available at $m=p-2$.
+
+Write $s=|L|$ and define monic polynomials
+\[
+ P(X)=\prod_{i\in L}(X-i),\qquad
+ Q(X)=\prod_{x\notin L}(X-x)^{h_x-2}.
+\]
+Then $\deg Q=s-2$ and $W=(X^p-X)Q/P$.
+At $m=p-2$, \eqref{eq:m} reads
+\[
+           -W'(i)/W(i)=-W(i)\qquad(i\in L).
+\]
+Indeed the left side of the equality of sums is
+$\sum_{x\ne i}h_x/(x-i)$, and the sum of all $1/(x-i)$ over
+$x\ne i$ vanishes. On the right, $W(x)$ vanishes off $L$ and the sum of
+all $W(x)$ is zero, leaving $-W(i)$. Put $f=P/Q$. From $W(X)f(X)=X^p-X$,
+differentiating once and twice at $i$ gives $W(i)f'(i)=-1$ and
+$2W'(i)f'(i)+W(i)f''(i)=0$. As $W'(i)=W(i)^2$, these imply
+\begin{equation}\label{eq:second}
+                      f''(i)=2\qquad(i\in L).
+\end{equation}
+
+Suppose $s\ge3$. Then $Q$ is nonconstant. Since $h>p$, the order $k$
+of any pole of $f$ satisfies $1\le k\le s-2\le p-3$.
+The factor $k(k+1)$ is nonzero in $\F$, so the same pole has
+order $k+2$ in $f''-2$. In particular $f''-2$ is nonzero. Its polynomial part
+vanishes, and at infinity it is $O(X^{-3})$ in the Laurent expansion,
+since $f$ has monic quadratic polynomial part. If $Q$ has $b$
+distinct roots, a denominator of $f''-2$ has degree $s-2+2b$.
+Its numerator has at least $s$ roots by \eqref{eq:second} and degree
+at most $s+2b-5$. Hence $b\ge3$ and $s\ge5$.
+
+\subsection{Five singleton fibres are impossible}
+
+Suppose $s=5$. The preceding pole count forces the cubic $Q$ to
+have three distinct roots. Translate the variable so that
+$Q=X^3+vX+w$ and write $P=(X^2+aX+b)Q+R$, where
+$R=rX^2+tX+u$. The numerator of $f''-2$ over $Q^3$ is
+\[
+             D_0=R''Q^2-2R'QQ'-RQQ''+2R(Q')^2.
+\]
+It has degree at most six. Since the five roots of $P$ are simple
+and disjoint from the roots of $Q$, \eqref{eq:second} implies
+$D_0=HP$ with $\deg H\le1$. Reducing modulo $Q$ and cancelling
+$R$, which is coprime to $Q$, yields
+\[
+ H\equiv 2(Q')^2\equiv -6vX^2-18wX+2v^2\pmod Q .
+\]
+Thus $v=0$ and $H=-18wX$. We have $w\ne0$ since $Q$ has distinct roots.
+But $D_0(0)=2rw^2=0$ forces $r=0$, whereas the coefficient of $X^6$
+in $D_0$ equals $2r$ and must equal $-18w$, a contradiction.
+
+\paragraph{Conclusion.}
+We ruled out $s=2,3,4,5$ unconditionally. Any exceptional set must
+therefore have $s\ge6$. By Lemma~\ref{mom} this is impossible if
+$C_3\ne0$, or if $p\ge7$ and $C_5\ne0$.
+Lemma~\ref{arith} translates these conditions into the claimed
+Bernoulli criteria and completes the proof of Theorem~\ref{main}.
+The argument leaves open the case of simultaneous vanishing.
+
+\section{Independent columns for six-term progressions}\label{interval}
+
+Use the sites $0,\ldots,N-1$. A column $P_u$ consists of all sites
+in residue $u$ modulo $25$. For a support $J\subseteq\Z/25\Z$, write
+$P=\bigcup_{u\in J}P_u$ and take a fixed supplement $T$ outside $P$.
+Call $(J,T)$ \emph{universal} if every set
+\[
+              A=T\cup\bigcup_{u\in J} A_u,\qquad A_u\subseteq P_u,
+\]
+is free of six-term arithmetic progressions of positive step whenever
+each $A_u$ is. The choices of $A_u$ are independent and may be empty.
+
+\begin{theorem}\label{fourteen}
+Let $N\in\{419,420\}$. For every universal pair $(J,T)$ with
+$|J|\ge14$, every set $A$ obtained by the allowed choices satisfies
+$|A|\le229$. A further check gives $|A|\le227$ for $N=419$
+and $|A|\le228$ for $N=420$.
+\end{theorem}
+
+The bounds concern $|T|+\sum_{u\in J}|A_u|$. The full union $P\cup T$
+can be much larger. The example of $233$ points on $419$ sites
+in \cite{Lopez} therefore cannot arise from any such universal pair.
+It remains possible to coordinate choices between columns. For
+exactly sixteen independent columns the earlier calculation
+\cite{Lopez} gives sharp bounds of $224$ and $225$, respectively.
+Here the support may have fourteen or fifteen columns even when
+it does not extend to an admissible support of size sixteen.
+
+\subsection{The projection test}
+
+A progression with step not divisible by $25$ visits each column at
+most twice. If it lies in $P\cup T$, select its sites in each column
+of $J$ and nothing else. This is an allowed choice producing a
+progression. A step divisible by $25$ stays in one column, so only
+progressions within $T$ need to be excluded for these steps.
+Together these two tests characterize universality.
+
+In particular, $J$ avoids every nonconstant six-term progression
+modulo $25$. Reverse the progression if necessary so that its step
+has a representative between $1$ and $12$. With an initial site
+between $0$ and $24$ the resulting integer progression ends by
+site $84$. Theorem~\ref{main} gives $|J|\le16$. Each class modulo
+$5$ contains at most four columns of $J$, since five would give a
+progression of step $5$ with repeated endpoint modulo $25$.
+Thus either four or five classes are represented in $J$.
+
+The companion program \texttt{columns.cpp} scans all $2^{25}$ masks,
+retaining those of size at least $14$ that contain none of the
+residue sets $\{a+jd\bmod25:0\le j\le5\}$ for $0\le a<25$,
+$1\le d<25$. Each column in the interval has length $16$ or $17$.
+Writing $c(n)$ for the maximum size of a progression-free choice
+on $n$ consecutive sites, the capacities are $c(16)=13$, $c(17)=14$.
+The program verifies these by trying every subset and checking all
+positive steps $d$ with $5d<n$. Scaling a column by its spacing
+preserves the six-term condition.
+
+For either interval, call a site $x\notin P$ \emph{blocked} if a
+progression of step not divisible by $25$ has $x$ as one term and all
+five other terms in $P$. Such a site cannot belong to $T$.
+The program forms all actual interval progressions of these steps
+and, for each term $x$, stores the residue mask of the other five
+terms. A site is blocked precisely when $J$ contains such a mask.
+
+\subsection{The first bound}
+
+When all five classes occur, the support scan gives $18000$ supports,
+each of size $14$. Add the individual column capacities to the number
+of unblocked sites outside $P$. This upper bound is at most $203$
+for both lengths.
+
+Otherwise let $e$ be the absent class. For each present class $i$,
+write the sites as $5x+i$ with $0\le x<n_i=\lfloor(N+4-i)/5\rfloor$,
+so $n_i=83$ or $84$. Let
+\[
+ M_i=\{r\in\{0,\ldots,4\}:i+5r\in J\},\qquad
+ w_i=\sum_{r\in M_i}c\bigl(\lfloor(n_i+4-r)/5\rfloor\bigr).
+\]
+Since the four present classes each have at most four columns and
+their total is at least fourteen, $2\le |M_i|\le4$.
+
+For each of the $25$ possible masks $M$ with $2\le |M|\le4$
+and each length $n\in\{83,84\}$, let $E$ be the sites of $[0,n)$
+whose residues modulo $5$ lie outside $M$. For every six-term
+progression $D$ in $[0,n)$, form $D\cap E$ and retain it if nonempty.
+No fixed supplement in this class may contain a retained set.
+Indeed if the local step is divisible by $5$, all terms are in
+one column, necessarily outside the arbitrary columns when the
+intersection is nonempty. Otherwise the progression uses at most
+two sites of each arbitrary column and all these sites can be chosen
+simultaneously. Thus, writing $b(n,M)$ for the largest size of a
+subset of $E$ containing no retained set, the contribution of
+class $i$ to $A$ is at most
+\[
+                       B_i=w_i+b(n_i,M_i).
+\]
+
+Here $|E|\le51$. To compute $b(n,M)$, order the sites from the
+centre out and keep a chosen set and a set of available sites.
+Branch on the first additional site, excluding every earlier
+available site in that branch. When adding a site, inspect each
+retained set containing it. Reject the branch if that set is now
+complete. If just one member is still missing, remove that member
+from availability. Only sets incident with the newest site can
+have become complete. The chosen set is therefore feasible at every
+recursive call. The branch order covers every possible extension,
+and a branch can stop when even taking all available sites could
+not improve the current maximum.
+
+In the absent class $e$, let $V$ be the unblocked sites. There are
+at most six for each support tested. For $x<y$ in $V$, exclude the
+pair if $d=(y-x)/5$ is prime to $5$ and the four sites $x+jd$ for
+$1\le j\le4$ lie in $P$. These two endpoints would give a
+progression in $P\cup T$. Let $v$ be the largest size of a subset
+of $V$ without an excluded pair, computed by trying all subsets.
+Our first upper bound is $\sum_{i\ne e} B_i+v$.
+
+\subsection{Fixing the supplement in the absent class}
+
+For supports whose first bound exceeds $226$, try every subset
+$R\subseteq V$ as the exact part of $T$ in the absent class.
+Repeat the projection test for steps not divisible by $25$, using
+$P\cup R$ in place of $P$. Discard the choice if it already contains
+a progression of such a step. For each present class $i$, let $z_i$
+count sites outside $P$ in that class that remain unblocked with
+respect to $P\cup R$. Every remaining fixed site in class $i$ must
+be among them. This gives
+\[
+             |A|\le |R|+\sum_{i\ne e}\min(B_i,w_i+z_i).
+\]
+For each support being refined, initialise a running maximum at $226$.
+Skip $R$ only if
+$|R|+\sum_{i\ne e}B_i$ is already bounded by the running maximum.
+Take the maximum of $226$ and all bounds obtained for the surviving
+branches. These relaxations suffice for the following table.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+& &\multicolumn{2}{c}{First bound}&\multicolumn{2}{c}{Refined bound}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Class sizes & Supports & $419$ & $420$ & $419$ & $420$\\
+\midrule
+$4,4,4,4$ & $3125$ & 225 & 226 & 225 & 226\\
+$3,4,4,4$ & $25000$ & 227 & 228 & 226 & 226\\
+$2,4,4,4$ & $25000$ & 229 & 229 & 227 & 228\\
+$3,3,4,4$ & $75000$ & 228 & 229 & 227 & 228\\
+All five present & $18000$ & 203 & 203 & 203 & 203\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry is the maximum of the indicated estimates over the
+supports in that row. The first row deliberately uses the same
+relaxation as the other four-class rows, giving bounds one above
+the sharp values in \cite{Lopez}. The table proves
+Theorem~\ref{fourteen}. We make no claim of sharpness. These restrictions
+give no upper bound for the unrestricted interval maximum $r_6(N)$.
+
+\paragraph{Reproducibility.}
+The companion files \texttt{moments.py} and \texttt{columns.cpp}
+require Python 3.10 or later and a C++20 compiler, respectively.
+They use only standard libraries, take no input and can be compared
+against the two supplied CSV files. The interval calculation is
+separate from the Lean verification of the $233$-point example.
+
+\paragraph{Acknowledgement.}
+Javi Lopez directed the project. OpenAI Codex (GPT-6) developed
+the arguments, programs and text and performed internal checks.
+
+\small
+\begin{thebibliography}{9}
+
+\bibitem{HH}
+L.~Halbeisen and S.~Halbeisen,
+\href{https://doi.org/10.4171/EM/16}{Avoiding arithmetic progressions in cyclic groups},
+\emph{Elem. Math.} \textbf{60} (2005), 114--123.
+\href{https://doi.org/10.4171/EM/16}{doi:10.4171/EM/16}.
+
+\bibitem{J}
+R.~E.~Jamison,
+\href{https://doi.org/10.1016/0097-3165(77)90001-2}{Covering finite fields with cosets of subspaces},
+\emph{J. Combin. Theory Ser.~A} \textbf{22} (1977), 253--266, Theorem~1.
+
+\bibitem{BS}
+A.~E.~Brouwer and A.~Schrijver,
+\href{https://doi.org/10.1016/0097-3165(78)90013-4}{The blocking number of an affine space},
+\emph{J. Combin. Theory Ser.~A} \textbf{24} (1978), 251--253.
+
+\bibitem{BHMT}
+A.~R.~Booker, S.~Hathi, M.~J.~Mossinghoff and T.~S.~Trudgian,
+\href{https://doi.org/10.1007/s11139-021-00438-3}{Wolstenholme and Vandiver primes},
+\emph{Ramanujan J.} \textbf{58} (2022), 913--941.
+\href{https://doi.org/10.1007/s11139-021-00438-3}{doi:10.1007/s11139-021-00438-3}.
+See also \href{https://arxiv.org/abs/2101.11157v2}{arXiv:2101.11157v2},
+eq.~(1.2) on p.~2 and Theorem~1.1 on p.~4.
+
+\bibitem{Lopez}
+J.~Lopez, \emph{Thirteen finite lower bounds for six-term progression-free sets},
+\href{https://github.com/Javilop/erdos-142-six-term-bounds/tree/84d47f0529c6fee5ce91635855cdcfd751e7d7f2}{repository at commit \texttt{84d47f0}},
+including \href{https://github.com/Javilop/erdos-142-six-term-bounds/blob/84d47f0529c6fee5ce91635855cdcfd751e7d7f2/columns25/README.md}{\emph{A limit on independent columns modulo 25}} (2026).
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,8 @@
 
 Javi Lopez · 27 December 2026 · [Erdős problem 142](https://erdosproblemaday.com/problem/142)
 
+[Progression-free supports modulo prime squares](primesquares/README.md) studies length $p+1$ for nonzero steps, allowing repeated terms. The maximum is $(p-1)^2$ for every prime $5\le p<10^{11}$ by a Bernoulli criterion combined with the published prime search of Booker, Hathi, Mossinghoff and Trudgian. For universal constructions with at least fourteen independently variable columns modulo 25 and any fixed supplement, every resulting set has size at most 227 on 419 sites and 228 on 420 sites. The proof and finite checks are separate from the Lean certificate.
+
 **Update, 28 December 2026.** A [233-element set](witness419.txt) in $[1,419]$ contains no six-term arithmetic progression with positive difference. Thus $r_6(420)\ge233$ as well. The [SpareTokens frontier](https://sparetokens.ai/data/frontier.csv) listed 232 as its best known value at 420 (row for problem 142 and $k=6$, 21 November 2026, checked on 27 December UTC). That entry was a CPU baseline. The present certificate increases this lower bound by one using one fewer site. These are two consequences of one construction. We make no claim of an exact maximum or of worldwide priority.
 
 The [separate appendix](columns25/README.md) computes the optimum for universal templates with exactly sixteen independent columns modulo 25 for every $N\ge102$, in terms of the two shorter interval maxima. It gives 224 at 419 and 225 at 420 for that restricted family. The proof uses a finite enumeration in Python and C++ and is separate from Lean.
