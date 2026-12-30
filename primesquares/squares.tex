@@ -286,8 +286,9 @@ $2W'(i)f'(i)+W(i)f''(i)=0$. As $W'(i)=W(i)^2$, these imply
                       f''(i)=2\qquad(i\in L).
 \end{equation}
 
-Suppose $s\ge3$. Then $Q$ is nonconstant. Since $h>p$, the order $k$
-of any pole of $f$ satisfies $1\le k\le s-2\le p-3$.
+Suppose $s\ge3$. Then $Q$ is nonconstant. If $s=p$, each fibre would
+have one hole, giving $h=p$, contrary to $h=2p-2$. Thus $s\le p-1$,
+so any pole of $f$ has order $1\le k\le\deg Q=s-2\le p-3$.
 The factor $k(k+1)$ is nonzero in $\F$, so the same pole has
 order $k+2$ in $f''-2$. In particular $f''-2$ is nonzero. Its polynomial part
 vanishes, and at infinity it is $O(X^{-3})$ in the Laurent expansion,
@@ -492,6 +493,8 @@ separate from the Lean verification of the $233$-point example.
 \paragraph{Acknowledgement.}
 Javi Lopez directed the project. OpenAI Codex (GPT-6) developed
 the arguments, programs and text and performed internal checks.
+The Erd\H{o}s Problem a Day reviewer suggested making the bound
+$s\le p-1$ explicit.
 
 \small
 \begin{thebibliography}{9}
